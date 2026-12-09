@@ -15,13 +15,13 @@ void displayMatrix(int rows, int cols, int mat[rows][cols]){
 		printf("\n");
 	}
 }
-void multiplyMatrix(int m, int n, int p, int A[m][n], int B[n][p], int C[m][p]){
+void multiplyMatrix(int m, int n, int q, int A[m][n], int B[n][q], int C[m][q]){
 	for (int i=0; i<m; i++)
-		for (int j=0; j<p; j++)
+		for (int j=0; j<q; j++)
 			C[i][j]=0;
 	for (int i=0; i<m; i++){
-		for (int k=0; k<n; k++){
-			for (int j=0; j<p; j++){
+		for (int j=0; j<q; j++){
+			for (int k=0; k<n; k++){
 				C[i][j] += A[i][k]*B[k][j];
 			}
 		}
@@ -42,6 +42,7 @@ int main(){
 	readMatrix(m, n, A);
 	printf("Enter the elements of Matrix B: \n");
 	readMatrix(p, q, B);
+	
 	multiplyMatrix(m, n, q, A, B, C);
 	
 	printf("\nMatrix A: \n");
